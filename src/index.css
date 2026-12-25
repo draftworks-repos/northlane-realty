@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-white: #ffffff;
+  --color-ice: #eef4f9;
+  --color-sapphire: #1f5a96;
+  --color-sapphire-dark: #184879;
+  --color-navy: #12233d;
+  --color-sky: #a9cfea;
+  --color-slate-muted: #4b5e76;
+  --color-border-soft: #d9e5f0;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #12233d;
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #12233d;
+    background-color: #ffffff;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  button,
+  a,
+  select,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef4f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9bb8d3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5a96;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #9bb8d3 #eef4f9;
+  }
+}
+
+/* Fluid full-width side padding requested by spec */
+.page-gutter {
+  padding-inline: clamp(16px, 4vw, 80px);
+}
+
+/* Hero soft sky gradient */
+.hero-sky-bg {
+  background: linear-gradient(
+    180deg,
+    #cfe5f7 0%,
+    #a9cfea 38%,
+    #dcecf8 74%,
+    #eef4f9 100%
+  );
+}
+
+/* Soft shadows tailored to Northlane palette */
+.shadow-soft {
+  box-shadow: 0 12px 32px -12px rgba(18, 35, 61, 0.12), 0 2px 8px -2px rgba(18, 35, 61, 0.05);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 22px 48px -18px rgba(18, 35, 61, 0.16), 0 4px 12px -4px rgba(18, 35, 61, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 18px 36px -14px rgba(18, 35, 61, 0.16), 0 4px 10px -2px rgba(18, 35, 61, 0.06);
+}
+
+/* Entrance animation: fade + rise 24px, 0.5s, once */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle floating drift on hero side cards */
+@keyframes float-drift-a {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-1deg);
+  }
+}
+
+@keyframes float-drift-b {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(1deg);
+  }
+}
+
+.float-drift-left {
+  animation: float-drift-a 6.5s ease-in-out infinite;
+}
+
+.float-drift-right {
+  animation: float-drift-b 7.2s ease-in-out infinite;
+}
+
+/* Card hover motion: lift 4px, image zoom 1.04, arrow shift */
+.property-card {
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -14px rgba(18, 35, 61, 0.16), 0 4px 10px -2px rgba(18, 35, 61, 0.06);
+}
+
+.property-card .card-img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-card:hover .card-img {
+  transform: scale(1.04);
+}
+
+.card-arrow {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .card-arrow,
+.property-card:hover .card-arrow {
+  transform: translateX(4px);
+}
+
+/* Smooth CSS accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Smooth slider slide swap */
+@keyframes slide-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-fade {
+  animation: slide-fade-in 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tabular figures for numbers and prices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Drawer overlay transition */
+.drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel-right {
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-panel-right[data-open="true"] {
+  transform: translateX(0);
+}
+
+.drawer-panel-bottom {
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-panel-bottom[data-open="true"] {
+  transform: translateY(0);
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid #1f5a96;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .float-drift-left,
+  .float-drift-right,
+  .slide-fade {
+    animation: none !important;
+  }
+
+  .property-card,
+  .property-card .card-img,
+  .card-arrow,
+  .accordion-panel,
+  .drawer-backdrop,
+  .drawer-panel-right,
+  .drawer-panel-bottom {
+    transition: none !important;
+  }
+
+  .property-card:hover {
+    transform: none;
+  }
+
+  .property-card:hover .card-img {
+    transform: none;
+  }
+}
